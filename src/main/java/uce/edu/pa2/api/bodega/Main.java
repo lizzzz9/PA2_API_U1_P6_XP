@@ -3,8 +3,6 @@ package uce.edu.pa2.api.bodega;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
-
-//import jakarta.inject.Inject;
 import jakarta.inject.Inject;
 
 @QuarkusMain
@@ -16,41 +14,53 @@ public class Main {
     }
 
     public static class App implements QuarkusApplication {
-
-        // modelos IoC
-        // 1. DI (inyeccion de dependencias )
-        /*
-         * @Inject
-         * private PedidoService pedidoService;
-         */
-        // 2.Service Locator(lookup)
-        // private PedidoService pedidoService =
-        // CDI.current().select(PedidoService.class).get();
+        @Inject
+        private AmbitoAplicacion ambitoAplicacion;
 
         @Inject
-        private PedidoService pedidoService;
+        private ClaseIntermedia claseintermedia;
 
         @Inject
-        private  PagoTarjetaCredito pagoTc;
+        private AmbitoInject ambitoInject;
 
         @Inject
-        private PagoEfectivo pagoE;
-
-
-    
+        private AmbitoSingleton ambitoSingleton;
+        // @Inject
+        // private AmbitoRequest ambitoRequest;
 
         @Override
         public int run(String... args) {
-        
-            // caso 1
-            Pedido pedido = new Pedido("Ximena  Pulupa", "coca cola", 1200.0, "xlpulupa@example.com");
-            this.pedidoService.registrar(pedido,pagoE);
+              System.out.println("*********Ambito Aplicacion********");
 
-            // caso 2
-            Pedido pedido2 = new Pedido("Ximena  Pulupa", "coca cola", 80.0, null);
-            this.pedidoService.registrar(pedido2,pagoTc);
-        return 0;
-    
+            System.out.println(this.ambitoAplicacion);
+
+            System.out.println(this.ambitoAplicacion.incrementar());
+            System.out.println(this.ambitoAplicacion.incrementar());
+            System.out.println(this.ambitoAplicacion.incrementar());
+
+            this.claseintermedia.imprimirObjetoValor();
+            /*
+             * System.out.println("*********Ambito Request********");
+             * System.out.println(this.ambitoRequest.incrementar());
+             * System.out.println(this.ambitoRequest.incrementar());
+             * System.out.println(this.ambitoRequest.incrementar());
+             */
+            System.out.println("*********Ambito dependent********");
+            System.out.println(this.ambitoInject.incrementar());
+            System.out.println(this.ambitoInject.incrementar());
+            System.out.println(this.ambitoInject.incrementar());
+
+            this.claseintermedia.imprimirObjetoValorInject();
+
+            System.out.println("*********Ambito Singleton********");
+            System.out.println(this.ambitoSingleton.incrementar());
+            System.out.println(this.ambitoSingleton.incrementar());
+            System.out.println(this.ambitoSingleton.incrementar());
+
+            this.claseintermedia.imprimirObjetoValorSingleton();
+
+            return 0;
+
         }
     }
 
