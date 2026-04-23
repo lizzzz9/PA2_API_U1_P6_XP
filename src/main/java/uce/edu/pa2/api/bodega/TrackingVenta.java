@@ -15,6 +15,7 @@ public class TrackingVenta {
     }
 
     public void finalizar() {
+        
         this.tiempoFinal = this.tiempoFinal + System.currentTimeMillis();
         long tiempoEjecucion = tiempoFinal - tiempoInicio;
         System.out.println("Tiempo ejecución: " + tiempoEjecucion+"ms");
