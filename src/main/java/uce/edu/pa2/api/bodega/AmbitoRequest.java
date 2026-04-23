@@ -7,7 +7,7 @@ public class AmbitoRequest {
     private int contador = 0;
 
     public int incrementar() {
-        return ++contador;
+        return ++contador; 
     }
 
 }
