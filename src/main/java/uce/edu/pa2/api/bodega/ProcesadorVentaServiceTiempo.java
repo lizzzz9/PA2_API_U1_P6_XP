@@ -11,8 +11,10 @@ public class ProcesadorVentaServiceTiempo {
 
     @MedirTiempo // aqui inicia el interceptor,se ejecuta antes del metodo procesar ,la a
                  // notacion intercepta y se ejecuta antes del metodo
+    @Log
     public void procesar(Venta venta) {
-
+        // System.out.println("Entro al metodo con los siguiuentes
+        // valores:"+venta.getCliente());
         System.out.println("------Procesando Pedido-----");
         // consultando el stock de cada item
         // consultando en la base de datos
@@ -28,8 +30,10 @@ public class ProcesadorVentaServiceTiempo {
         // registra estadisticas
         this.estadisticasVentasGlobales.registrarVenta(venta.getTotal());
         System.out.println("------Final del Pedido-----");
+        this.reProcesar(venta);// no se va a ejecutar el interceptor del metodo ,porque es una llamada interna
     }
-@MedirTiempo
+
+    @MedirTiempo
     public void reProcesar(Venta venta) {
 
         System.out.println("------ReProcesando Pedido-----");
@@ -43,7 +47,7 @@ public class ProcesadorVentaServiceTiempo {
         } catch (Exception e) {
 
         }
-         // registra estadisticas
+        // registra estadisticas
         this.estadisticasVentasGlobales.registrarVenta(venta.getTotal());
         System.out.println("------Final del Reproceso-----");
     }

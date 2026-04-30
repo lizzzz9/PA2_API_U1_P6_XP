@@ -25,8 +25,8 @@ public class Main {
 
             Venta v1 = new Venta("Ximena Pulupa", 70);
             this.procesadorVentaServiceTiempo.procesar(v1);
-            this.procesadorVentaServiceTiempo.reProcesar(v1);
-            this.inventarioService.registrar(v1);
+           // this.procesadorVentaServiceTiempo.reProcesar(v1);
+           // this.inventarioService.registrar(v1);
 
             return 0;
 
