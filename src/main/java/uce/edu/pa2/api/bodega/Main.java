@@ -16,17 +16,12 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ProcesadorVentaServiceTiempo procesadorVentaServiceTiempo;
+        private ProcesadorComprarService procesadorComprarService;
 
-        @Inject
-        private InventarioService inventarioService;
         @Override
         public int run(String... args) {
-
-            Venta v1 = new Venta("Ximena Pulupa", 70);
-            this.procesadorVentaServiceTiempo.procesar(v1);
-           // this.procesadorVentaServiceTiempo.reProcesar(v1);
-           // this.inventarioService.registrar(v1);
+            Compra comp1 = new Compra("Ximena Pulupa",Double.valueOf(100) );
+            this.procesadorComprarService.procesar(comp1);
 
             return 0;
 
