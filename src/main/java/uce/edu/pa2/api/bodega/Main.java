@@ -20,7 +20,7 @@ public class Main {
 
         @Override
         public int run(String... args) {
-            Compra comp1 = new Compra("Ximena Pulupa",Double.valueOf(100) );
+            Compra comp1 = new Compra("Ximena Pulupa", Double.valueOf(100), 10.0, 50.0);
             this.procesadorComprarService.procesar(comp1);
 
             return 0;

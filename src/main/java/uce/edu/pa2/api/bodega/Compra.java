@@ -4,14 +4,18 @@ public class Compra {
     private String cliente;
     private Double subtotal;
     private Double total;
+    private double peso;
+    private double distancia;
 
     public Compra() {
 
     }
 
-    public Compra(String cliente, Double subtotal) {
+    public Compra(String cliente, Double subtotal, double peso, double distancia) {
         this.cliente = cliente;
         this.subtotal = subtotal;
+        this.peso = peso;
+        this.distancia = distancia;
 
     }
 
@@ -37,6 +41,22 @@ public class Compra {
 
     public void setTotal(Double total) {
         this.total = total;
+    }
+
+    public double getPeso() {
+        return peso;
+    }
+
+    public void setPeso(double peso) {
+        this.peso = peso;
+    }
+
+    public double getDistancia() {
+        return distancia;
+    }
+
+    public void setDistancia(double distancia) {
+        this.distancia = distancia;
     }
 
 }
