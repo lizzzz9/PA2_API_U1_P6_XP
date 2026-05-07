@@ -1,7 +1,8 @@
 package uce.edu.pa2.api.bodega;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
-
+@Priority(4)
 @ApplicationScoped
 public class DescuentoISD implements Descuento {
 
