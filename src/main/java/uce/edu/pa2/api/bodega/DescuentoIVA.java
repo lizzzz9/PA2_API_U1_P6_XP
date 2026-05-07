@@ -1,8 +1,10 @@
 package uce.edu.pa2.api.bodega;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
+@Priority(2)
 public class DescuentoIVA implements Descuento {
 
     @Override
@@ -10,7 +12,7 @@ public class DescuentoIVA implements Descuento {
         System.out.println("Aplicando IVA 15%");
         double valorADescontar = valor * 0.15;
         return valor - valorADescontar;
-        
+
     }
 
 }
